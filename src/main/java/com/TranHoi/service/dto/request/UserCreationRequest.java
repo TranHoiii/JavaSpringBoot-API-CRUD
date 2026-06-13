@@ -11,7 +11,7 @@ public class UserCreationRequest {
     private String lastname;
     private LocalDate dob;
 
-    @Size(min = 3, message = ">= 3 character")
+    @Size(min = 3, message = "USERNAME_INVALID")
     public String getUsername() {
         return username;
     }
@@ -20,7 +20,7 @@ public class UserCreationRequest {
         this.username = username;
     }
 
-    @Size(min = 8, message = ">= 8 character")
+    @Size(min = 8, message = "PASSWORD_INVALID")
     public String getPassword() {
         return password;
     }

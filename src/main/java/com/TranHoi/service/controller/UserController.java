@@ -1,5 +1,6 @@
 package com.TranHoi.service.controller;
 
+import com.TranHoi.service.dto.request.ApiResponse;
 import com.TranHoi.service.dto.request.UserCreationRequest;
 import com.TranHoi.service.dto.request.UserUpdateRequest;
 import com.TranHoi.service.entity.User;
@@ -17,8 +18,12 @@ public class UserController {
     private UserService userService;
 
     @PostMapping
-    public User createUser(@RequestBody @Valid UserCreationRequest request){
-        return userService.createUser(request);
+    ApiResponse<User> createUser(@RequestBody @Valid UserCreationRequest request){
+        ApiResponse<User> apiResponse = new ApiResponse<>();
+        apiResponse.setCode(1000);
+        //apiResponse.setMessage("User created successfully");
+        apiResponse.setResult(userService.createUser(request));
+        return apiResponse;
     }
 
     @GetMapping

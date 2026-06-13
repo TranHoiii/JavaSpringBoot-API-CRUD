@@ -3,6 +3,8 @@ package com.TranHoi.service.service;
 import com.TranHoi.service.dto.request.UserCreationRequest;
 import com.TranHoi.service.dto.request.UserUpdateRequest;
 import com.TranHoi.service.entity.User;
+import com.TranHoi.service.exception.AppException;
+import com.TranHoi.service.exception.ErrorCode;
 import com.TranHoi.service.repository.UserRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -18,7 +20,7 @@ public class UserService {
         User user = new User();
 
         if (userRepository.existsByUsername((request.getUsername())))
-            throw new RuntimeException("User exited");
+            throw new AppException(ErrorCode.USER_EXISTED);
 
         user.setUsername(request.getUsername());
         user.setFirstname(request.getFirstname());
