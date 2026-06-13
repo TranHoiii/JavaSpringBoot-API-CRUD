@@ -1,5 +1,7 @@
 package com.TranHoi.service.dto.request;
 
+import jakarta.validation.constraints.Size;
+
 import java.time.LocalDate;
 
 public class UserCreationRequest {
@@ -9,6 +11,7 @@ public class UserCreationRequest {
     private String lastname;
     private LocalDate dob;
 
+    @Size(min = 3, message = ">= 3 character")
     public String getUsername() {
         return username;
     }
@@ -17,6 +20,7 @@ public class UserCreationRequest {
         this.username = username;
     }
 
+    @Size(min = 8, message = ">= 8 character")
     public String getPassword() {
         return password;
     }

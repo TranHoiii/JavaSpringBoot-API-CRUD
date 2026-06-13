@@ -4,6 +4,7 @@ import com.TranHoi.service.dto.request.UserCreationRequest;
 import com.TranHoi.service.dto.request.UserUpdateRequest;
 import com.TranHoi.service.entity.User;
 import com.TranHoi.service.service.UserService;
+import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
@@ -16,7 +17,7 @@ public class UserController {
     private UserService userService;
 
     @PostMapping
-    public User createUser(@RequestBody UserCreationRequest request){
+    public User createUser(@RequestBody @Valid UserCreationRequest request){
         return userService.createUser(request);
     }
 
